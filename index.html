@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TG AutoSender (@TgChat27_bot) — Telegram Group Auto-Poster</title>
+  <meta name="description" content="Schedule automated posts to Telegram groups with auto-delete, multi-account support (up to 3), and custom UTC active hours. 7-day free trial." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span {
+      color: var(--accent);
+    }
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+    .hero {
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    section {
+      padding: 40px 0;
+    }
+    h2 {
+      font-size: 1.65rem;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .price-val {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 10px 0 14px;
+    }
+    .price-list {
+      list-style: none;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .price-list li {
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+    .price-list li::before {
+      content: "✓";
+      color: var(--green);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-item h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    .faq-item p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">🚀 TG AutoSender <span>@TgChat27_bot</span></a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="badge" data-i18n="badge">7-Day Free Trial • No Card Required</div>
+        <h1 data-i18n="hero_title">Scheduled Auto-Poster for Telegram Groups</h1>
+        <p class="subtitle" data-i18n="hero_sub">
+          Automate your group postings with custom intervals, auto-deletion of previous posts,
+          multi-account support (up to 3), and your own UTC active hours.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="https://t.me/TgChat27_bot" target="_blank" rel="noopener" data-i18n="cta_bot">
+            Launch @TgChat27_bot
+          </a>
+          <a class="btn btn-secondary" href="https://wa.me/996706568888" target="_blank" rel="noopener" data-i18n="cta_wa">
+            WhatsApp: +996706568888
+          </a>
+        </div>
+      </div>
+
+      <section>
+        <h2 data-i18n="feat_title">Core Features</h2>
+        <div class="grid">
+          <div class="card">
+            <h3 data-i18n="f1_t">🧹 Auto-Delete Previous Posts</h3>
+            <p data-i18n="f1_d">Automatically removes your previous message before sending a new one so group chats stay clean.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="f2_t">👥 Up to 3 Accounts</h3>
+            <p data-i18n="f2_d">Connect up to three Telegram accounts and manage separate campaigns independently.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="f3_t">🕒 Custom UTC Schedule</h3>
+            <p data-i18n="f3_d">Set exact active hours (e.g. 09:00–21:00) in your timezone and choose posting intervals.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="f4_t">🌐 EN / RU / KY Interface</h3>
+            <p data-i18n="f4_d">Switch bot language anytime between English, Russian, and Kyrgyz right inside the menu.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-i18n="price_title">Simple Pricing</h2>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3 data-i18n="p1_t">Free Trial</h3>
+              <div class="price-val">$0</div>
+              <ul class="price-list">
+                <li data-i18n="p1_l1">7 days full access</li>
+                <li data-i18n="p1_l2">Up to 3 Telegram accounts</li>
+                <li data-i18n="p1_l3">Auto-delete &amp; custom schedule</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="https://t.me/TgChat27_bot" target="_blank" rel="noopener" data-i18n="p1_b">Start Trial</a>
+          </div>
+          <div class="price-card featured">
+            <div>
+              <h3 data-i18n="p2_t">Monthly Access</h3>
+              <div class="price-val">$10–$15<span style="font-size:1rem;color:var(--muted);font-weight:500;">/mo</span></div>
+              <ul class="price-list">
+                <li data-i18n="p2_l1">Multiple independent campaigns</li>
+                <li data-i18n="p2_l2">Text + photo posts</li>
+                <li data-i18n="p2_l3">USDT (Crypto) or local bank transfer</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/996706568888" target="_blank" rel="noopener" data-i18n="p2_b">Get Access</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-i18n="faq_title">Quick Safety Checklist</h2>
+        <div class="faq-item">
+          <h4 data-i18n="q1">How to add a Telegram account safely?</h4>
+          <p data-i18n="a1">Use dedicated sender accounts instead of your main personal profile. When entering the 5-digit Telegram login code, type it with spaces or a dash (e.g. 1 2 3 4 5 or 12-345).</p>
+        </div>
+        <div class="faq-item">
+          <h4 data-i18n="q2">What interval should I use?</h4>
+          <p data-i18n="a2">Start with 30–60+ minutes per campaign and enable Auto-Delete Previous Posts to reduce the chance of complaints from group admins.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <span data-i18n="foot">Questions or setup help?</span>
+        <a href="https://t.me/TgChat27_bot" target="_blank" rel="noopener">@TgChat27_bot</a> •
+        <a href="https://wa.me/996706568888" target="_blank" rel="noopener">WhatsApp +996706568888</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const dict = {
+      en: {
+        badge: "7-Day Free Trial • No Card Required",
+        hero_title: "Scheduled Auto-Poster for Telegram Groups",
+        hero_sub: "Automate your group postings with custom intervals, auto-deletion of previous posts, multi-account support (up to 3), and your own UTC active hours.",
+        cta_bot: "Launch @TgChat27_bot",
+        cta_wa: "WhatsApp: +996706568888",
+        feat_title: "Core Features",
+        f1_t: "🧹 Auto-Delete Previous Posts",
+        f1_d: "Automatically removes your previous message before sending a new one so group chats stay clean.",
+        f2_t: "👥 Up to 3 Accounts",
+        f2_d: "Connect up to three Telegram accounts and manage separate campaigns independently.",
+        f3_t: "🕒 Custom UTC Schedule",
+        f3_d: "Set exact active hours (e.g. 09:00–21:00) in your timezone and choose posting intervals.",
+        f4_t: "🌐 EN / RU / KY Interface",
+        f4_d: "Switch bot language anytime between English, Russian, and Kyrgyz right inside the menu.",
+        price_title: "Simple Pricing",
+        p1_t: "Free Trial",
+        p1_l1: "7 days full access",
+        p1_l2: "Up to 3 Telegram accounts",
+        p1_l3: "Auto-delete & custom schedule",
+        p1_b: "Start Trial",
+        p2_t: "Monthly Access",
+        p2_l1: "Multiple independent campaigns",
+        p2_l2: "Text + photo posts",
+        p2_l3: "USDT (Crypto) or local bank transfer",
+        p2_b: "Get Access",
+        faq_title: "Quick Safety Checklist",
+        q1: "How to add a Telegram account safely?",
+        a1: "Use dedicated sender accounts instead of your main personal profile. When entering the 5-digit Telegram login code, type it with spaces or a dash (e.g. 1 2 3 4 5 or 12-345).",
+        q2: "What interval should I use?",
+        a2: "Start with 30–60+ minutes per campaign and enable Auto-Delete Previous Posts to reduce the chance of complaints from group admins.",
+        foot: "Questions or setup help?"
+      },
+      ru: {
+        badge: "7 дней бесплатно • Без привязки карты",
+        hero_title: "Автопостинг в Telegram-группы по расписанию",
+        hero_sub: "Автоматическая рассылка объявлений с заданным интервалом, удалением прошлых постов, поддержкой до 3 аккаунтов и настройкой времени по UTC.",
+        cta_bot: "Открыть @TgChat27_bot",
+        cta_wa: "WhatsApp: +996706568888",
+        feat_title: "Основные возможности",
+        f1_t: "🧹 Удаление прошлых постов",
+        f1_d: "Бот автоматически удаляет предыдущее сообщение перед отправкой нового — чат остаётся чистым.",
+        f2_t: "👥 До 3 аккаунтов",
+        f2_d: "Подключайте до трёх аккаунтов Telegram и запускайте несколько независимых рассылок.",
+        f3_t: "🕒 Расписание по UTC",
+        f3_d: "Указывайте точные часы работы (например, 09:00–21:00) в вашем часовом поясе и интервал.",
+        f4_t: "🌐 Интерфейс RU / KY / EN",
+        f4_d: "Переключение между русским, кыргызским и английским языками прямо в меню бота.",
+        price_title: "Простые тарифы",
+        p1_t: "Бесплатный тест",
+        p1_l1: "7 дней полного доступа",
+        p1_l2: "До 3 аккаунтов Telegram",
+        p1_l3: "Автоудаление и расписание",
+        p1_b: "Начать тест",
+        p2_t: "Доступ на месяц",
+        p2_l1: "Несколько независимых кампаний",
+        p2_l2: "Посты с текстом и фото",
+        p2_l3: "Оплата в USDT или переводом",
+        p2_b: "Получить доступ",
+        faq_title: "Короткая памятка по безопасности",
+        q1: "Как безопасно подключить аккаунт Telegram?",
+        a1: "Используйте отдельные рабочие аккаунты, а не основной личный профиль. 5-значный код входа вводите через пробел или дефис (например: 1 2 3 4 5 или 12-345).",
+        q2: "Какой интервал лучше выбрать?",
+        a2: "Оптимально начинать с 30–60+ минут и включать удаление прошлых постов, чтобы не раздражать админов групп.",
+        foot: "Вопросы или помощь с настройкой?"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang] && dict[lang][key]) {
+          el.textContent = dict[lang][key];
+        }
+      });
+    }
+  </script>
+</body>
+</html>
